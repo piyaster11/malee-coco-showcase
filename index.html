@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Malee Coco! — Build your tasting box</title>
+<style>
+@font-face{font-family:Lilita;src:url(assets/fonts/LilitaOne-Regular.ttf)}
+@font-face{font-family:Antonio;src:url(assets/fonts/Antonio-VariableFont_wght.ttf);font-weight:100 700}
+@font-face{font-family:Caveat;src:url(assets/fonts/Caveat-VariableFont_wght.ttf);font-weight:400 700}
+@font-face{font-family:Outfit;src:url(assets/fonts/Outfit-VariableFont_wght.ttf);font-weight:100 900}
+@font-face{font-family:Mali;src:url(assets/fonts/Mali-Bold.ttf);font-weight:700}
+:root{--navy:#0E2148;--bg:#B8E986;--cream:#FAF8F2;--pop:#FF4F7B}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Outfit,system-ui,sans-serif;color:var(--navy);background:var(--bg);overflow:hidden;transition:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+/* NAV */
+nav{position:fixed;inset:0 0 auto 0;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 44px;z-index:30}
+.logo{font-family:Lilita;font-size:34px;letter-spacing:.5px;transform:rotate(-3deg);display:inline-block;color:var(--navy);text-shadow:3px 3px 0 #fff}
+.logo span{color:var(--pop)}
+.links{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:38px;font-weight:600;font-size:16px}
+.links button{position:relative}
+.links button:after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:2px;background:var(--navy);transition:right .25s}
+.links button:hover:after{right:0}
+.boxbtn{background:var(--navy);color:#fff;border-radius:999px;padding:12px 22px;font-weight:700;display:flex;gap:10px;align-items:center;box-shadow:4px 4px 0 rgba(14,33,72,.25);transition:transform .15s}
+.boxbtn:hover{transform:translateY(-2px)}
+.boxbtn .n{background:#fff;color:var(--navy);border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:14px}
+.boxbtn.bump{animation:bump .4s}
+@keyframes bump{40%{transform:scale(1.12)}}
+/* HERO */
+main{position:absolute;inset:84px 0 96px 0;display:flex}
+.left{width:40%;padding:20px 0 0 64px;display:flex;flex-direction:column;justify-content:center;z-index:5}
+.counter{font-family:Antonio;font-weight:700;font-size:20px;letter-spacing:2px;display:flex;align-items:center;gap:14px}
+.counter i{display:block;width:60px;height:3px;background:var(--navy);border-radius:3px}
+.sticker{display:inline-block;align-self:flex-start;margin:18px 0 10px;font-family:Lilita;font-size:17px;letter-spacing:1px;padding:8px 16px;border-radius:12px;border:3px solid var(--navy);background:var(--stk,#FF4F7B);color:#fff;transform:rotate(-4deg);box-shadow:4px 4px 0 var(--navy);text-shadow:1.5px 1.5px 0 var(--navy)}
+h1{font-family:Antonio;font-weight:700;text-transform:uppercase;font-size:clamp(56px,7.4vw,118px);line-height:.86;letter-spacing:-2px}
+.fmt{font-family:Antonio;font-weight:700;font-size:24px;letter-spacing:3px;margin-top:14px;text-transform:uppercase;opacity:.85}
+.desc{font-size:17px;line-height:1.5;max-width:420px;margin-top:14px;font-weight:500}
+.pd{margin-top:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px;align-self:flex-start;font-size:15px}
+.buy{display:flex;gap:14px;margin-top:26px;align-items:center}
+.qty{display:flex;align-items:center;border:3px solid var(--navy);border-radius:999px;height:58px;background:rgba(255,255,255,.35)}
+.qty button{width:48px;height:100%;font-size:24px;font-weight:700}
+.qty span{min-width:26px;text-align:center;font-weight:800;font-size:20px}
+.add{height:58px;padding:0 34px;border-radius:999px;background:var(--navy);color:#fff;font-weight:800;font-size:18px;letter-spacing:.5px;box-shadow:5px 5px 0 rgba(14,33,72,.28);transition:transform .15s,box-shadow .15s}
+.add:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 rgba(14,33,72,.28)}
+.add:disabled{opacity:.45;cursor:not-allowed}
+.hint{font-size:13px;margin-top:12px;font-weight:600;opacity:.75}
+.left .anim{transition:opacity .28s,transform .28s}
+.left.swap .anim{opacity:0;transform:translateY(14px)}
+/* STAGE */
+.right{width:60%;position:relative;display:grid;place-items:center;perspective:1400px}
+.stage{position:relative;width:min(62vw,calc(100vh - 100px));margin-top:-10px;aspect-ratio:1;transform-style:preserve-3d;transition:transform .42s cubic-bezier(.5,0,.75,0),opacity .42s}
+.stage.out{transform:rotateY(-70deg) scale(.55);opacity:0}
+.stage.pre{transform:rotateY(80deg) scale(.55);opacity:0;transition:none}
+.stage.in{transition:transform .75s cubic-bezier(.2,1.35,.4,1),opacity .4s}
+.layer{position:absolute;inset:0;will-change:transform}
+.layer img{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.layer.pack img{inset:auto;left:50%;transform:translateX(-50%);width:auto;max-width:none}
+.float{animation:float 5.5s ease-in-out infinite}
+.float2{animation:float 6.5s ease-in-out -2s infinite}
+.float3{animation:float 4.8s ease-in-out -1s infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.packbob{animation:bob 5.5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(1deg)}}
+/* PAGINATION */
+.pager{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;z-index:10}
+.arrow{width:52px;height:52px;border-radius:50%;border:3px solid var(--navy);font-size:22px;font-weight:800;background:rgba(255,255,255,.35);transition:background .2s}
+.arrow:hover{background:#fff}
+.thumbs{display:flex;gap:10px;background:rgba(255,255,255,.45);padding:8px 14px;border-radius:999px;border:3px solid var(--navy)}
+.thumbs button{width:44px;height:58px;border-radius:12px;display:grid;place-items:center;transition:transform .2s,background .2s;position:relative}
+.thumbs button img{height:52px;width:auto}
+.thumbs button.on{background:#fff;transform:translateY(-6px);box-shadow:0 4px 0 var(--navy)}
+/* DRAWER */
+.scrim{position:fixed;inset:0;background:rgba(14,33,72,.25);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+.drawer{position:fixed;top:0;right:0;height:100%;width:36%;min-width:420px;background:var(--cream);z-index:50;transform:translateX(102%);transition:transform .45s cubic-bezier(.2,.9,.3,1);display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(14,33,72,.18)}
+body.open .drawer{transform:none} body.open .scrim{opacity:1;pointer-events:auto}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:18px 28px 8px}
+.dhead h2{font-family:Antonio;font-size:38px;text-transform:uppercase;letter-spacing:-.5px}
+.close{width:44px;height:44px;border-radius:50%;background:#fff;font-size:22px;border:2px solid var(--navy)}
+.dbody{overflow:auto;padding:4px 28px 16px;display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border-radius:22px;padding:14px 18px;box-shadow:0 2px 0 rgba(14,33,72,.08),0 10px 24px rgba(14,33,72,.06)}
+.card h3{font-family:Antonio;text-transform:uppercase;font-size:20px;letter-spacing:1px;display:flex;justify-content:space-between}
+.card h3 small{font-family:Outfit;font-size:13px;letter-spacing:0;font-weight:700;opacity:.65;text-transform:none}
+.boxviz{margin:10px auto 0;perspective:700px}
+.crate{position:relative;width:300px;margin:auto;background:#E9D3A8;border-radius:14px;padding:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border:3px solid #C9A66B;box-shadow:0 26px 30px -14px rgba(14,33,72,.35), inset 0 0 0 4px #F3E3C3}
+.crate:before{content:"MALEE COCO • TASTING BOX";position:absolute;bottom:-26px;left:0;right:0;text-align:center;font-family:Lilita;font-size:14px;color:#9b7a43;letter-spacing:1px}
+.slot{height:66px;border-radius:9px;background:#D9BE89;box-shadow:inset 0 4px 8px rgba(0,0,0,.18);display:grid;place-items:end center;overflow:visible;position:relative}
+.slot img{height:76px;width:auto;transform:translateY(-4px);filter:drop-shadow(0 6px 4px rgba(0,0,0,.25));animation:drop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes drop{from{transform:translateY(-90px);opacity:0}}
+.slot.empty:after{content:"+";position:absolute;inset:0;display:grid;place-items:center;font-size:28px;color:#b8955a;font-weight:800}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:2px}
+.item{display:flex;align-items:center;gap:6px;background:var(--cream);border-radius:12px;padding:3px 8px}
+.item img{height:34px;width:auto}
+.item .t{flex:1;font-weight:700;font-size:11.5px;line-height:1.15}
+.item .t small{display:block;font-weight:500;opacity:.7}
+.mini{display:flex;align-items:center;gap:6px}
+.mini button{width:22px;height:22px;font-size:12px;line-height:1;border-radius:50%;border:2px solid var(--navy);font-weight:800;background:#fff}
+.empty-msg{font-size:14px;opacity:.7;padding:6px 2px}
+/* GIFT NOTE */
+textarea{width:100%;margin-top:8px;border:2px solid #e4dfd1;border-radius:14px;padding:10px 12px;font:500 15px Outfit;color:var(--navy);resize:none;height:52px;background:var(--cream)}
+textarea:focus{outline:none;border-color:var(--navy)}
+.giftrow{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.pill{border:2px solid var(--navy);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;background:#fff}
+.gift{perspective:1200px;height:186px;display:grid;place-items:center;margin-top:12px}
+.note{position:relative;width:190px;height:172px;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,1.2,.4,1);transform:rotateX(14deg) rotateY(-18deg) translateX(0)}
+.gift.opened .note{transform:rotateX(10deg) rotateY(-6deg) translateX(100px)}
+.inside{position:absolute;inset:0;background:#fffdf6;border-radius:6px 12px 12px 6px;box-shadow:0 14px 26px rgba(14,33,72,.2);padding:18px 16px;font-family:Caveat;font-size:25px;line-height:1.05;color:#1d3a8a;overflow:hidden;background-image:repeating-linear-gradient(#fffdf6 0 29px,#e3ecf8 29px 30px);background-position:0 12px}
+.inside .sig{font-size:20px;position:absolute;bottom:10px;right:16px;color:#d2386b}
+.cover{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.4,.1,.2,1)}
+.gift.opened .cover{transform:rotateY(-172deg)}
+.cover .face,.cover .back{position:absolute;inset:0;border-radius:6px 12px 12px 6px;backface-visibility:hidden}
+.cover .face{background:var(--bg);border:3px solid var(--navy);display:grid;place-items:center;text-align:center;box-shadow:0 14px 26px rgba(14,33,72,.22)}
+.cover .face b{font-family:Lilita;font-size:30px;line-height:1;color:var(--navy);transform:rotate(-5deg);text-shadow:2px 2px 0 #fff}
+.cover .face em{display:block;font-family:Caveat;font-size:22px;font-style:normal;margin-top:6px}
+.cover .face .bow{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:54px;height:28px;background:var(--pop);border:3px solid var(--navy);border-radius:14px}
+.cover .back{transform:rotateY(180deg);background:#f4efe1;border:3px solid #e4dccb}
+.drawer .foot{margin-top:auto;padding:12px 28px 16px;border-top:2px dashed #e4dfd1;display:flex;flex-direction:column;gap:10px}
+.drawer .foot .add{width:100%}
+.note-small{font-size:12px;opacity:.65;text-align:center}
+/* MODAL */
+.modal{position:fixed;inset:0;display:grid;place-items:center;background:rgba(14,33,72,.35);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+.modal.show{opacity:1;pointer-events:auto}
+.mcard{background:var(--cream);border-radius:26px;padding:28px 30px;width:min(520px,92vw);border:3px solid var(--navy);box-shadow:8px 8px 0 var(--navy);transform:scale(.9) rotate(-1deg);transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
+.modal.show .mcard{transform:none}
+.mcard h3{font-family:Antonio;font-size:34px;text-transform:uppercase;line-height:1}
+.mcard dl{display:grid;grid-template-columns:120px 1fr;gap:8px 14px;margin-top:16px;font-size:15px}
+.mcard dt{font-weight:800}
+.mcard p{margin-top:12px;line-height:1.5}
+.mcard .x{float:right}
+.toast{position:fixed;left:50%;top:96px;transform:translate(-50%,-20px);background:var(--navy);color:#fff;padding:10px 20px;border-radius:999px;font-weight:700;opacity:0;transition:.3s;z-index:70}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.thai{font-family:Mali}
+@media (max-width:900px){main{flex-direction:column;overflow:auto}.left,.right{width:100%}.left{padding:10px 24px}.links{display:none}.drawer{width:100%;min-width:0}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#">Malee Coco<span>!</span></a>
+  <div class="links"><button data-modal="flavours">Flavours</button><button data-modal="story">Our story</button><button data-modal="delivery">Delivery</button></div>
+  <button class="boxbtn" id="openBox">My box <span class="n" id="boxN">0</span></button>
+</nav>
+
+<main>
+  <section class="left" id="left">
+    <div class="counter anim"><span id="cnt">01</span><i></i><span>05</span></div>
+    <span class="sticker anim" id="sticker">THE CLASSIC</span>
+    <h1 class="anim" id="title">100%<br>Coconut<br>Water</h1>
+    <div class="fmt anim" id="fmt">PET bottle</div>
+    <p class="desc anim" id="desc"></p>
+    <button class="pd anim" id="pdBtn">Pack details →</button>
+    <div class="buy anim">
+      <div class="qty"><button id="qm" aria-label="less">−</button><span id="qv">1</span><button id="qp" aria-label="more">+</button></div>
+      <button class="add" id="addBtn">Add to box</button>
+    </div>
+    <div class="hint anim" id="hint">Build your 6-pack tasting box · <span id="left6">6</span> slots left</div>
+  </section>
+  <section class="right">
+    <div class="stage" id="stage">
+      <div class="layer" data-depth="6"><img id="lShadow" alt=""></div>
+      <div class="layer float2" data-depth="14"><img id="lBack" alt=""></div>
+      <div class="layer pack" data-depth="9"><div class="packbob" style="position:absolute;inset:0"><img id="lPack" alt="Official Malee Coco pack"></div></div>
+      <div class="layer float3" data-depth="26"><img id="lFront" alt=""></div>
+    </div>
+  </section>
+</main>
+
+<div class="pager">
+  <button class="arrow" id="prev" aria-label="previous">←</button>
+  <div class="thumbs" id="thumbs"></div>
+  <button class="arrow" id="next" aria-label="next">→</button>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer">
+  <div class="dhead"><h2>My box</h2><button class="close" id="closeBox">✕</button></div>
+  <div class="dbody">
+    <div class="card">
+      <h3>Your tasting box <small id="fill">0 / 6 packs</small></h3>
+      <div class="boxviz"><div class="crate" id="crate"></div></div>
+      <div style="height:30px"></div>
+      <div class="items" id="items"></div>
+    </div>
+    <div class="card">
+      <h3>Gift note <small>optional</small></h3>
+      <textarea id="msg" maxlength="140" placeholder="Type a message… it appears on the card live">Chill one for you — sawasdee from Bangkok! 🥥</textarea>
+      <div class="giftrow"><span class="note-small" id="chars"></span><button class="pill" id="flip">Open card ✉</button></div>
+      <div class="gift" id="gift">
+        <div class="note">
+          <div class="inside"><div id="noteText"></div><div class="sig">♥ Malee Coco!</div></div>
+          <div class="cover"><div class="face"><span class="bow"></span><div><b>Malee<br>Coco!</b><em>a little gift for you</em></div></div><div class="back"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">
+    <button class="add" id="doneBtn">Save my tasting box</button>
+    <div class="note-small">Concept demo · no prices, no checkout. Your box is saved on this device only.</div>
+  </div>
+</aside>
+
+<div class="modal" id="modal"><div class="mcard"><button class="close x" id="mx">✕</button><div id="mbody"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const SKUS=[
+ {id:'coco-100-pet-bottle',bg:'#B8E986',stk:'#FF4F7B',sticker:'THE CLASSIC',title:'100%<br>Coconut<br>Water',fmt:'PET bottle',short:'100% Coconut Water',
+  desc:'Clean, delicate young-coconut taste in a grab-and-go bottle. Best poured over ice on a hot Bangkok afternoon.',
+  pack:'100% COCONUT WATER · MALEE COCO BRAND',name:'Malee Coco 100% Coconut Water'},
+ {id:'coco-namhom-pet-bottle',bg:'#FFD84D',stk:'#7B4DFF',sticker:'AROMATIC',title:'Namhom<br>Aromatic',fmt:'PET bottle',short:'Namhom Aromatic',
+  desc:'100% coconut water mixed with Namhom — the fragrant Thai coconut loved for its sweet, floral aroma. Same easy bottle, extra perfume.',
+  pack:'100% COCONUT WATER MIXED WITH NAMHOM · COCONUT WATER (MALEE COCO BRAND)',name:'Malee Coco Namhom (PET)'},
+ {id:'coco-100-330ml-carton',bg:'#7CE2E6',stk:'#FF7A2F',sticker:'LUNCHBOX SIZE',title:'100%<br>Coconut<br>Water',fmt:'330 ml carton',short:'100% · 330 ml',
+  desc:'The same clean coconut taste in a compact 330 ml carton with a screw cap — made for desks, bags and picnic coolers.',
+  pack:'100% COCONUT WATER · MALEE COCO BRAND',name:'Malee Coco 100% Coconut Water 330 ml'},
+ {id:'coco-100-1L-carton',bg:'#FF9F5A',stk:'#1FB5A8',sticker:'SHARE SIZE',title:'100%<br>Coconut<br>Water',fmt:'1 L carton',short:'100% · 1 L',
+  desc:'A full litre of young-coconut refreshment for the table. Chill it, pour it over ice, share it round.',
+  pack:'100% COCONUT WATER · MALEE COCO BRAND',name:'Malee Coco 100% Coconut Water 1 L'},
+ {id:'coco-namhom-1L-carton',bg:'#D6B4FC',stk:'#FFC21A',sticker:'AROMATIC · 1 L',title:'Namhom<br>Aromatic',fmt:'1 L carton',short:'Namhom · 1 L',
+  desc:'Fragrant Namhom coconut water in the big 1 L carton — that floral Thai-coconut aroma, ready to pour for everyone.',
+  pack:'100% COCONUT WATER MIXED WITH NAMHOM · COCONUT WATER (MALEE COCO BRAND)',name:'Malee Coco Namhom 1 L'}
+];
+const PACKH={0:3.3,1:3.3,2:2.8,3:3.3,4:3.3}, PCY=-0.1;
+const $=s=>document.getElementById(s);
+let cur=0, qty=1, busy=false;
+let box=JSON.parse(localStorage.getItem('mcBox')||'[]');
+// preload
+SKUS.forEach((s,i)=>['shadow','back','front'].forEach(l=>{new Image().src='assets/render/sku'+(i+1)+'-'+l+'.webp'}));
+SKUS.forEach(s=>{new Image().src='assets/packs/'+s.id+'.webp'});
+// thumbs
+SKUS.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML='<img src="assets/packs/'+s.id+'-thumb.png" alt="'+s.short+'">';b.title=s.short;b.onclick=()=>go(i);$('thumbs').appendChild(b)});
+function setStage(i){const s=SKUS[i];
+ $('lShadow').src='assets/render/sku'+(i+1)+'-shadow.webp';$('lBack').src='assets/render/sku'+(i+1)+'-back.webp';$('lFront').src='assets/render/sku'+(i+1)+'-front.webp';
+ const p=$('lPack');p.src='assets/packs/'+s.id+'.webp';const h=PACKH[i]/5*100;p.style.height=h+'%';p.style.top=(50+PCY/-5*100-h/2)+'%';}
+function setText(i){const s=SKUS[i];$('cnt').textContent=String(i+1).padStart(2,'0');$('sticker').textContent=s.sticker;$('sticker').style.setProperty('--stk',s.stk);
+ $('title').innerHTML=s.title;$('fmt').textContent=s.fmt;$('desc').textContent=s.desc;
+ [...$('thumbs').children].forEach((b,k)=>b.classList.toggle('on',k===i));}
+function applyBg(i){document.body.style.background=SKUS[i].bg;document.documentElement.style.setProperty('--bg',SKUS[i].bg)}
+function go(i){i=(i+SKUS.length)%SKUS.length;if(i===cur||busy)return;busy=true;applyBg(i);const st=$('stage');$('left').classList.add('swap');
+ st.classList.remove('in');st.classList.add('out');
+ setTimeout(()=>{cur=i;setStage(i);setText(i);$('left').classList.remove('swap');st.classList.remove('out');st.classList.add('pre');void st.offsetWidth;st.classList.remove('pre');st.classList.add('in');setTimeout(()=>busy=false,500)},430);}
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);if(e.key==='Escape'){closeBox();closeModal()}});
+// parallax
+const layers=[...document.querySelectorAll('.layer')];let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+(function loop(){tx+=(mx-tx)*.07;ty+=(my-ty)*.07;const t=performance.now()/1000;
+ layers.forEach(l=>{const d=+l.dataset.depth;l.style.translate=(-tx*d*2.2+Math.sin(t*.6+d)*d*.15)+'px '+(-ty*d*1.6)+'px'});
+ $('stage').style.rotate='';requestAnimationFrame(loop)})();
+// qty + box
+const total=()=>box.reduce((a,b)=>a+b.q,0);
+$('qm').onclick=()=>{qty=Math.max(1,qty-1);$('qv').textContent=qty};
+$('qp').onclick=()=>{qty=Math.min(6,qty+1);$('qv').textContent=qty};
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1800)}
+function add(i,q){const room=6-total();if(room<=0){toast('Your 6-pack box is full!');return 0}q=Math.min(q,room);const it=box.find(b=>b.i===i);if(it)it.q+=q;else box.push({i,q});save();return q}
+$('addBtn').onclick=()=>{const q=add(cur,qty);if(q){toast('Added '+q+' × '+SKUS[cur].short);const b=$('openBox');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}};
+function save(){localStorage.setItem('mcBox',JSON.stringify(box));render()}
+function render(){const n=total();$('boxN').textContent=n;$('fill').textContent=n+' / 6 packs';$('left6').textContent=6-n;
+ const crate=$('crate');crate.innerHTML='';const flat=[];box.forEach(b=>{for(let k=0;k<b.q;k++)flat.push(b.i)});
+ for(let k=0;k<6;k++){const d=document.createElement('div');d.className='slot'+(flat[k]===undefined?' empty':'');if(flat[k]!==undefined)d.innerHTML='<img src="assets/packs/'+SKUS[flat[k]].id+'-thumb.png" alt="">';crate.appendChild(d)}
+ const it=$('items');it.innerHTML=box.length?'':'<div class="empty-msg">Your box is empty — pick a pack and hit “Add to box”.</div>';
+ box.forEach((b,k)=>{const s=SKUS[b.i];const r=document.createElement('div');r.className='item';
+  r.innerHTML='<img src="assets/packs/'+s.id+'-thumb.png" alt=""><div class="t">'+s.short+'<small>'+s.fmt+'</small></div><div class="mini"><button data-a="-">−</button><b>'+b.q+'</b><button data-a="+">+</button></div>';
+  r.querySelector('[data-a="-"]').onclick=()=>{b.q--;if(b.q<=0)box.splice(k,1);save()};
+  r.querySelector('[data-a="+"]').onclick=()=>{if(total()<6){b.q++;save()}else toast('Your 6-pack box is full!')};it.appendChild(r)});
+ $('addBtn').disabled=n>=6;}
+function openBox(){document.body.classList.add('open')}function closeBox(){document.body.classList.remove('open')}
+$('openBox').onclick=openBox;$('closeBox').onclick=closeBox;$('scrim').onclick=closeBox;
+$('doneBtn').onclick=()=>{save();localStorage.setItem('mcNote',$('msg').value);toast(total()?'Tasting box saved on this device ✓':'Add a pack first!')};
+// gift note
+const msg=$('msg');msg.value=localStorage.getItem('mcNote')??msg.value;
+function upd(){$('noteText').textContent=msg.value||'…';$('chars').textContent=msg.value.length+' / 140'}
+msg.addEventListener('input',()=>{upd();if(!$('gift').classList.contains('opened'))$('gift').classList.add('opened'),$('flip').textContent='Close card ✉'});
+$('flip').onclick=()=>{const g=$('gift');g.classList.toggle('opened');$('flip').textContent=g.classList.contains('opened')?'Close card ✉':'Open card ✉'};
+// modals
+const MOD={
+ flavours:()=>'<h3>Flavours</h3><p>Two tastes, five packs — all official Malee Coco packs sold in Thailand:</p><dl><dt>100% Coconut Water</dt><dd>PET bottle · 330 ml carton · 1 L carton</dd><dt>Namhom Aromatic</dt><dd>100% coconut water mixed with Namhom · PET bottle · 1 L carton</dd></dl>',
+ story:()=>'<h3>Our story</h3><p>Malee Coco brings young Thai coconut water from the tropics to your fridge. This page is a playful concept showcase: the 3D coconuts, splashes, ice and leaves are rendered by a custom C++ raymarcher, and every pack you see is the official Malee Coco pack shot — never redrawn.</p>',
+ delivery:()=>'<h3>Delivery</h3><p>This is a concept tasting-box builder — no orders, payments or deliveries are taken here. Build your 6-pack box and gift note to preview the experience.</p>',
+ pack:()=>{const s=SKUS[cur];return '<h3>Pack details</h3><dl><dt>Product</dt><dd>'+s.name+'</dd><dt>Format</dt><dd>'+s.fmt+'</dd><dt>On the pack</dt><dd>'+s.pack+'</dd><dt>Serve</dt><dd>Well chilled, or over ice</dd></dl><p style="font-size:13px;opacity:.7">For nutrition and ingredient information, please refer to the label on the pack.</p>'}};
+function openModal(k){$('mbody').innerHTML=MOD[k]();$('modal').classList.add('show')}function closeModal(){$('modal').classList.remove('show')}
+document.querySelectorAll('[data-modal]').forEach(b=>b.onclick=()=>openModal(b.dataset.modal));
+$('pdBtn').onclick=()=>openModal('pack');$('mx').onclick=closeModal;$('modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
+// deep link ?sku=N&box=open
+const qs=new URLSearchParams(location.search);const start=Math.min(4,Math.max(0,(+qs.get('sku')||1)-1));
+cur=start;applyBg(cur);setStage(cur);setText(cur);upd();render();
+if(qs.get('demo')==='1'&&!box.length){box=[{i:2,q:2},{i:0,q:2},{i:1,q:1},{i:4,q:1}];save()}
+if(qs.get('box')==='open'){openBox();if(qs.get('card')==='open'){$('gift').classList.add('opened');$('flip').textContent='Close card ✉'}}
+</script>
+</body>
+</html>
